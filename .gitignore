@@ -35,4 +35,6 @@ Thumbs.db
 # Environment variables
 .env
 
-projects/
+# Old top-level projects/ folder left after the project move (root only;
+# must not match devops-aiops-project/projects/)
+/projects/
