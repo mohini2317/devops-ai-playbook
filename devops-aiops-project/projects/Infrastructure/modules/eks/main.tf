@@ -33,9 +33,40 @@ resource "aws_eks_cluster" "eks" {
     endpoint_private_access = false
   }
 
+  # API_AND_CONFIG_MAP enables EKS access entries (the console's Access page)
+  # while keeping the aws-auth ConfigMap working for the node role.
+  access_config {
+    authentication_mode                         = "API_AND_CONFIG_MAP"
+    bootstrap_cluster_creator_admin_permissions = true
+  }
+
   depends_on = [
     aws_iam_role_policy_attachment.cluster_policy
   ]
+}
+
+# Cluster admin access for extra IAM principals (e.g. the console sign-in role)
+
+resource "aws_eks_access_entry" "admins" {
+  for_each = toset(var.cluster_admin_arns)
+
+  cluster_name  = aws_eks_cluster.eks.name
+  principal_arn = each.value
+  type          = "STANDARD"
+}
+
+resource "aws_eks_access_policy_association" "admins" {
+  for_each = toset(var.cluster_admin_arns)
+
+  cluster_name  = aws_eks_cluster.eks.name
+  principal_arn = each.value
+  policy_arn    = "arn:aws:eks::aws:cluster-access-policy/AmazonEKSClusterAdminPolicy"
+
+  access_scope {
+    type = "cluster"
+  }
+
+  depends_on = [aws_eks_access_entry.admins]
 }
 
 data "tls_certificate" "eks" {

@@ -20,6 +20,8 @@ module "eks" {
   desired_size   = var.desired_size
   max_size       = var.max_size
 
+  cluster_admin_arns = var.cluster_admin_arns
+
   subnet_ids = module.vpc.subnet_ids
   depends_on = [module.vpc]
 }

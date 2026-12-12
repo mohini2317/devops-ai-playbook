@@ -42,3 +42,9 @@ repositories = [
   "product-service",
   "user-service"
 ]
+
+# Who gets admin access to the EKS cluster (console Resources/Access pages, kubectl).
+# Mohini-DevOps already has admin as the cluster creator.
+cluster_admin_arns = [
+  "arn:aws:iam::425046147256:role/managed/AccountFullAccessRole"
+]

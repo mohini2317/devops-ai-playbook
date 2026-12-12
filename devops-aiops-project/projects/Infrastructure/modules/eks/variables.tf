@@ -44,3 +44,9 @@ variable "disk_size" {
   type        = number
   default     = 20
 }
+
+variable "cluster_admin_arns" {
+  description = "IAM user/role ARNs to grant EKS cluster admin access via access entries"
+  type        = list(string)
+  default     = []
+}
