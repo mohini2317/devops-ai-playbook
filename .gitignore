@@ -22,6 +22,9 @@ Thumbs.db
 *.tfstate
 *.tfstate.*
 .terraform/
+# Saved plans (terraform plan -out=...); they can contain sensitive values
+tfplan
+*.tfplan
 
 # Kubernetes
 *.kubeconfig
