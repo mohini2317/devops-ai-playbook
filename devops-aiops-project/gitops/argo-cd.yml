@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: 'https://github.com/vishakhasadhwani/DevOps-Practice-Guide.git'
+    repoURL: 'https://github.com/mohini2317/devops-ai-playbook.git'
     targetRevision: main
     path: devops-aiops-project/gitops
   destination:
