@@ -43,6 +43,12 @@ resource "aws_eks_cluster" "eks" {
   depends_on = [
     aws_iam_role_policy_attachment.cluster_policy
   ]
+
+  # This setting only applies at creation and isn't read back on import,
+  # so ignore drift on it to avoid a needless cluster replacement.
+  lifecycle {
+    ignore_changes = [bootstrap_self_managed_addons]
+  }
 }
 
 # Cluster admin access for extra IAM principals (e.g. the console sign-in role)
