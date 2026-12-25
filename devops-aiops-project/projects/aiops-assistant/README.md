@@ -146,11 +146,58 @@ Open **http://localhost:8501** in your browser.
 
 ---
 
+## Alternative: Run Kira on the Claude API
+
+If you can't use Bedrock, `app_claude.py` runs the same assistant on the Claude API. It calls the same 3 Lambda functions, so complete Steps 1–3 first (Step 5 is optional). Skip Step 4: no Bedrock Agent is needed.
+
+> **Status:** not yet tested end to end against the Claude API.
+
+```
+Streamlit UI (app_claude.py)
+      │
+      ▼
+kira_agent.py  ◄──►  Claude API
+      │
+      ├── fetch_logs           → aiops-fetch-logs
+      ├── fetch_metrics        → aiops-fetch-metrics
+      └── fetch_service_health → aiops-fetch-health
+```
+
+You need:
+
+- **Claude API access**, which is billed separately from a Claude Pro subscription. Either sign in with `ant auth login` or set `ANTHROPIC_API_KEY` in `.env`.
+- **AWS credentials** allowed to invoke the `aiops-*` Lambda functions.
+
+Install dependencies and start the UI:
+
+```bash
+cp .env.example .env   # skip if you already have a .env
+pip install -r requirements.txt
+streamlit run app_claude.py
+```
+
+Or ask a single question from the terminal:
+
+```bash
+python kira_agent.py "Are all pods healthy?"
+```
+
+Optional settings in `.env`:
+
+| Variable | Default | Purpose |
+|----------|---------|---------|
+| `KIRA_MODEL` | `claude-opus-5-5` | Claude model to use |
+| `KIRA_EFFORT` | `high` | Reasoning effort: `low`, `medium`, `high`, `xhigh` or `max` |
+
+---
+
 ## Project Structure
 
 ```
 aiops-assistant/
-├── app.py                  # Streamlit chat UI
+├── app.py                  # Streamlit chat UI (Bedrock Agent)
+├── app_claude.py           # Streamlit chat UI (Claude API)
+├── kira_agent.py           # Claude API agent loop, also runs from the terminal
 ├── deploy.sh               # Bedrock Agent deployment script
 ├── setup-iam.sh            # IAM roles and policies setup
 ├── requirements.txt        # Python dependencies
